@@ -40,6 +40,7 @@ async fn main() {
         .expect("HTTP-Client");
     let app = Router::new()
         .route("/", get(|| async { Html(include_str!("../static/index.html")) }))
+        .route("/news.json", get(|| async { ([(header::CONTENT_TYPE, "application/json")], include_str!("../static/news.json")) }))
         .route("/api/uid/:uid", get(uid))
         .with_state(App { http, cache: Default::default() });
     let port = std::env::var("PORT").unwrap_or_else(|_| "3000".into());
